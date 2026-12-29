@@ -9,6 +9,7 @@ import {
   FirstYearPost, LaunchPost, QuotePost, RestPost, SwimmingEraPost, TrackerPost,
 } from './posts'
 import { DrawnEnd, DrawnFuel, DrawnFun, DrawnOverthink, DrawnPace, DrawnTreat } from './tips'
+import { WordEnd, WordFuel, WordFun, WordOverthink, WordPace, WordTreat } from './wordTips'
 
 export type ArtboardEntry = {
   id: string
@@ -48,4 +49,10 @@ export const artboards: ArtboardEntry[] = [
   post('drawn-tip-4', 'Drawn tip 4', DrawnFun),
   post('drawn-tip-5', 'Drawn tip 5', DrawnTreat),
   post('drawn-tip-end', 'Drawn tips, last slide', DrawnEnd),
+  post('word-tip-1', 'Word tip 1', WordPace),
+  post('word-tip-2', 'Word tip 2', WordOverthink),
+  post('word-tip-3', 'Word tip 3', WordFuel),
+  post('word-tip-4', 'Word tip 4', WordFun),
+  post('word-tip-5', 'Word tip 5', WordTreat),
+  post('word-tip-end', 'Word tips, last slide', WordEnd),
 ]
