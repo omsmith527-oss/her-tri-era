@@ -4,6 +4,7 @@ import { BrandSheet } from './BrandSheet'
 import {
   CarouselCover, CarouselEnd, TipFuel, TipFun, TipOverthink, TipPace, TipTreat,
 } from './carousel'
+import { GoalPost } from './lineup'
 import {
   FirstYearPost, LaunchPost, QuotePost, RestPost, SwimmingEraPost, TrackerPost,
 } from './posts'
@@ -24,6 +25,7 @@ const post = (id: string, title: string, Component: ComponentType): ArtboardEntr
 export const artboards: ArtboardEntry[] = [
   { id: 'brand-sheet', title: 'Brand sheet', width: 1440, height: 1590, Component: BrandSheet },
   { id: 'profile-picture', title: 'Profile picture', width: 1080, height: 1080, Component: Avatar },
+  post('goal-2027', 'I will do a triathlon in 2027', GoalPost),
   post('first-post', 'First post', LaunchPost),
   post('day-4-text', 'Text post, day 4', QuotePost),
   post('recovery', 'Recovery post', RestPost),
