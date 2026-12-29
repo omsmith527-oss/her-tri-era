@@ -244,3 +244,31 @@ export function TriWordsPost() {
     </Artboard>
   )
 }
+
+export function MySwimmingEraPost() {
+  return (
+    <Artboard background="#0E8C9A">
+      <Photo src="turquoise-water.jpg" alt="Clear turquoise water" top={-45} />
+      <Shade top={0.1} bottom={0.35} />
+      <Stars
+        items={[
+          ['hotPink', -70, 70, 270, -12],
+          ['ballet', 880, 60, 270, 12],
+          ['white', 110, 790, 150, -10],
+          ['white', 820, 790, 150, 10],
+          ['ballet', -60, 1050, 250, 10],
+          ['hotPink', 880, 1040, 260, -10],
+        ]}
+      />
+      <Text variant="hand" left={0} top={360} width={1080} size={150} lineHeight={1.2} color="white" shadow="0 3px 18px rgba(0,30,40,.7)" nowrap>
+        currently in my
+      </Text>
+      <Text variant="bubble" left={0} top={548} width={1080} size={195} lineHeight={1.04} color="hotPink" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        swimming
+        <br />
+        era
+      </Text>
+      <Label left={462} bottom={56} color="white" />
+    </Artboard>
+  )
+}

@@ -4,7 +4,7 @@ import { BrandSheet } from './BrandSheet'
 import {
   CarouselCover, CarouselEnd, TipFuel, TipFun, TipOverthink, TipPace, TipTreat,
 } from './carousel'
-import { CoupleOf5ksPost, DistancesPost, FirstHalfPost, GoalPost, ToDoPost, TriWordsPost } from './lineup'
+import { CoupleOf5ksPost, DistancesPost, FirstHalfPost, GoalPost, MySwimmingEraPost, ToDoPost, TriWordsPost } from './lineup'
 import {
   FirstYearPost, LaunchPost, QuotePost, RestPost, SwimmingEraPost, TrackerPost,
 } from './posts'
@@ -34,6 +34,7 @@ export const artboards: ArtboardEntry[] = [
   post('triathlon-distances', 'How long is a triathlon', DistancesPost),
   post('my-first-half', 'My first half', FirstHalfPost),
   post('triathlon-words', 'Triathlon words', TriWordsPost),
+  post('my-swimming-era', 'My swimming era', MySwimmingEraPost),
   post('day-4-text', 'Text post, day 4', QuotePost),
   post('recovery', 'Recovery post', RestPost),
   post('progress-tracker', 'Progress tracker', TrackerPost),
