@@ -272,3 +272,57 @@ export function MySwimmingEraPost() {
     </Artboard>
   )
 }
+
+export function WhatDoYouEatPost() {
+  return (
+    <Artboard background={colors.black}>
+      <Photo src="running-path.jpg" alt="Running path by the water under a blue sky" left={-135} top={-450} width={1350} height={1800} />
+      <Shade top={0.2} bottom={0.5} />
+      <Stars
+        items={[
+          ['hotPink', -70, 850, 250, -12],
+          ['bubblegum', 890, 830, 250, 12],
+          ['white', 150, 1100, 130, 10],
+          ['ballet', 790, 1110, 140, -10],
+        ]}
+      />
+      <Text variant="bubble" left={0} top={60} width={1080} size={240} lineHeight={1.04} color="hotPink" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        what do
+        <br />
+        you eat
+      </Text>
+      <Text variant="hand" left={0} top={583} width={1080} size={126} lineHeight={1.2} color="white" shadow="0 3px 18px rgba(0,0,0,.6)" nowrap>
+        before a long run?
+      </Text>
+      <Label left={462} bottom={44} color="white" />
+    </Artboard>
+  )
+}
+
+export function RanAHalfPost() {
+  return (
+    <Artboard background={colors.black}>
+      <Photo src="pink-skyline.jpg" alt="Pink sky over a city skyline, bridge and river" top={-90} />
+      <Shade top={0.3} bottom={0.5} />
+      <Stars
+        items={[
+          ['hotPink', -60, 10, 200, -12],
+          ['bubblegum', 920, 5, 200, 12],
+          ['ballet', -60, 1100, 210, 10],
+          ['hotPink', 910, 1090, 220, -10],
+        ]}
+      />
+      <Text variant="hand" left={0} top={238} width={1080} size={94} lineHeight={1.2} color="white" shadow="0 3px 18px rgba(0,0,0,.65)" nowrap>
+        started running in 2026.
+      </Text>
+      <Text variant="bubble" left={0} top={363} width={1080} size={230} lineHeight={1.04} color="hotPink" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        ran a
+        <br />
+        half
+        <br />
+        in 2026.
+      </Text>
+      <Label left={462} bottom={44} color="white" />
+    </Artboard>
+  )
+}
