@@ -8,7 +8,7 @@ import { CoupleOf5ksPost, GoalPost, ToDoPost } from './lineup'
 import {
   FirstYearPost, LaunchPost, QuotePost, RestPost, SwimmingEraPost, TrackerPost,
 } from './posts'
-import { DrawnFuel, DrawnFun, DrawnOverthink, DrawnPace, DrawnTreat } from './tips'
+import { DrawnEnd, DrawnFuel, DrawnFun, DrawnOverthink, DrawnPace, DrawnTreat } from './tips'
 
 export type ArtboardEntry = {
   id: string
@@ -47,4 +47,5 @@ export const artboards: ArtboardEntry[] = [
   post('drawn-tip-3', 'Drawn tip 3', DrawnFuel),
   post('drawn-tip-4', 'Drawn tip 4', DrawnFun),
   post('drawn-tip-5', 'Drawn tip 5', DrawnTreat),
+  post('drawn-tip-end', 'Drawn tips, last slide', DrawnEnd),
 ]

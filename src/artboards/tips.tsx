@@ -143,3 +143,35 @@ export function DrawnTreat() {
     </DrawnTip>
   )
 }
+
+export function DrawnEnd() {
+  return (
+    <Artboard background={colors.hotPink}>
+      <Stars
+        items={[
+          ['ballet', -80, 640, 240, -12],
+          ['bubblegum', 920, 700, 230, 12],
+          ['bubblegum', 130, 870, 120, 10],
+          ['white', 800, 660, 110, -8],
+        ]}
+      />
+      <Text
+        variant="bubble" left={0} top={56} width={1080} size={142} lineHeight={1.06} color="bubblegum" nowrap
+        shadow={stickerShadow({ radius: 12, drop: 14, color: 'black' })}
+      >
+        send this to<br />someone<br />running their<br />first half
+      </Text>
+      {/* A love letter to a running friend. */}
+      <svg aria-hidden="true" viewBox="0 0 420 290" style={{ position: 'absolute', left: 340, top: 705, width: 400, height: 276, transform: 'rotate(-5deg)' }}>
+        <rect {...outline} x={8} y={8} width={404} height={274} rx={30} fill={colors.white} />
+        <path {...outline} fill="none" d="M20 268 L160 148 M400 268 L260 148" />
+        <path {...outline} fill={colors.ballet} d="M18 20 Q26 8 42 8 L378 8 Q394 8 402 20 L228 166 Q210 180 192 166 Z" />
+        <path {...outline} fill={colors.hotPink} transform="translate(210 160) scale(1.15)" strokeWidth={7.8} d={drawingHeart} />
+      </svg>
+      <Text variant="hand" left={0} top={1022} width={1080} size={94} lineHeight={1.12} color="white" nowrap>
+        or save it for later<br />if that’s you
+      </Text>
+      <Label left={0} right={0} bottom={44} color="white"><div style={{ textAlign: 'center' }}>her tri era</div></Label>
+    </Artboard>
+  )
+}
