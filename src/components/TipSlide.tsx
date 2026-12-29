@@ -27,8 +27,8 @@ export function TipSlide({ number, title, titleSize, body, note, noteSize, stars
     <Artboard background={onPhoto ? colors.black : colors.ballet}>
       {photo}
       <Stars items={stars} />
-      <Label left={64} top={56} color={text} shadow={shadow}>0 to 2:11</Label>
-      <Label right={64} top={56} color={text} shadow={shadow}>{number} of 5</Label>
+      <Label left={60} top={48} size={38} color={text} shadow={shadow}>0 to 2:11</Label>
+      <Label right={60} top={48} size={38} color={text} shadow={shadow}>{number} of 5</Label>
       {art}
       <Text
         variant="bubble"
@@ -38,11 +38,11 @@ export function TipSlide({ number, title, titleSize, body, note, noteSize, stars
         size={titleSize}
         lineHeight={onPhoto ? 1.06 : 1.04}
         color={onPhoto ? 'bubblegum' : 'hotPink'}
-        shadow={onPhoto ? stickerShadow({ radius: 9, drop: 12, color: 'hotPink' }) : undefined}
+        shadow={onPhoto ? stickerShadow({ radius: 12, drop: 14, color: 'hotPink' }) : undefined}
       >
         {title}
       </Text>
-      <Text variant="serif" left={70} top={onPhoto ? 985 : 945} width={940} size={66} lineHeight={1.12} color={text} shadow={shadow}>
+      <Text variant="serif" left={50} bottom={onPhoto ? 256 : 306} width={980} size={76} lineHeight={1.12} color={text} shadow={shadow}>
         {body}
       </Text>
       <Text

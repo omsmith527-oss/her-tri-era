@@ -25,20 +25,3 @@ export function EnergyGel({ rotate = 0, ...place }: Props) {
     </svg>
   )
 }
-
-/** Chocolate chip cookie. */
-export function Cookie({ rotate = 0, ...place }: Props) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 200 200" style={{ position: 'absolute', ...place, transform: `rotate(${rotate}deg)` }}>
-      <path fill="#D9955A" d="M100 10 C128 4 156 20 172 42 C192 62 196 92 190 118 C186 150 162 176 134 186 C104 198 70 192 46 172 C20 156 8 126 10 98 C8 68 26 40 52 26 C66 16 82 10 100 10 Z" />
-      <path fill="#E8AE74" d="M98 20 C124 14 150 28 164 48 C182 66 186 92 180 114 C176 142 156 166 130 174 C102 184 72 178 52 162 C28 146 18 122 20 98 C18 72 34 48 58 34 C70 26 84 20 98 20 Z" />
-      <ellipse cx={66} cy={60} rx={13} ry={10} fill="#5A2A1E" transform="rotate(20 66 60)" />
-      <ellipse cx={116} cy={46} rx={11} ry={9} fill="#5A2A1E" transform="rotate(-15 116 46)" />
-      <ellipse cx={150} cy={84} rx={13} ry={10} fill="#5A2A1E" transform="rotate(30 150 84)" />
-      <ellipse cx={98} cy={96} rx={14} ry={11} fill="#5A2A1E" transform="rotate(-10 98 96)" />
-      <ellipse cx={54} cy={112} rx={11} ry={9} fill="#5A2A1E" transform="rotate(35 54 112)" />
-      <ellipse cx={92} cy={146} rx={13} ry={10} fill="#5A2A1E" transform="rotate(10 92 146)" />
-      <ellipse cx={140} cy={134} rx={12} ry={9} fill="#5A2A1E" transform="rotate(-25 140 134)" />
-    </svg>
-  )
-}

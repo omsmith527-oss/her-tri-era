@@ -63,12 +63,12 @@ export function Text({
   )
 }
 
-type LabelProps = { color: BrandColor; shadow?: string; children?: ReactNode } & Place
+type LabelProps = { color: BrandColor; size?: number; shadow?: string; children?: ReactNode } & Place
 
 /** Small sans label: the account name by default. */
-export function Label({ color, shadow, children = 'her tri era', ...place }: LabelProps) {
+export function Label({ color, size, shadow, children = 'her tri era', ...place }: LabelProps) {
   return (
-    <div className="label" style={{ position: 'absolute', ...place, color: colors[color], textShadow: shadow }}>
+    <div className="label" style={{ position: 'absolute', ...place, color: colors[color], fontSize: size, textShadow: shadow }}>
       {children}
     </div>
   )

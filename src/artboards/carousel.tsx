@@ -1,7 +1,7 @@
 import { Artboard } from '../components/Artboard'
 import { Doodle } from '../components/Doodle'
 import { Photo, Shade } from '../components/Photo'
-import { Cookie, EnergyGel, WaterBottle } from '../components/Snacks'
+import { EnergyGel, WaterBottle } from '../components/Snacks'
 import { Stars } from '../components/Stars'
 import { Label, photoShadow, stickerShadow, Text } from '../components/Text'
 import { TipSlide } from '../components/TipSlide'
@@ -23,7 +23,7 @@ export function CarouselCover() {
       />
       <Text
         variant="bubble" left={50} top={70} width={980} size={198} lineHeight={1.06} color="bubblegum"
-        shadow={stickerShadow({ radius: 9, drop: 12, color: 'hotPink' })}
+        shadow={stickerShadow({ radius: 12, drop: 14, color: 'hotPink' })}
       >
         0 to 2:11
       </Text>
@@ -153,13 +153,7 @@ export function TipTreat() {
   return (
     <TipSlide
       number={5}
-      art={
-        <>
-          <Cookie left={270} top={170} width={360} height={360} rotate={-8} />
-          <Cookie left={500} top={250} width={300} height={300} rotate={24} />
-          <Doodle name="bowTilted" fill="hotPink" ink="black" weight={3.1} left={400} top={113} width={170} height={176} />
-        </>
-      }
+      art={<Doodle name="bowClassic" fill="hotPink" ink="black" left={360} top={155} width={360} height={323} />}
       stars={[
         ['hotPink', -60, 230, 240, -12],
         ['white', 880, 140, 260, 12],
@@ -169,8 +163,8 @@ export function TipTreat() {
       ]}
       title={<>treat yourself<br />after!!!</>}
       titleSize={128}
-      body="I get chocolate chip cookies."
-      note="yum"
+      body="You just ran 13.1 miles."
+      note="get the treat"
       noteSize={112}
     />
   )
@@ -188,15 +182,17 @@ export function CarouselEnd() {
           ['bubblegum', -60, 900, 210, 12],
         ]}
       />
-      <Doodle name="bowClassic" fill="ballet" ink="black" left={400} top={95} width={280} height={251} />
-      <Text variant="bubble" left={60} top={470} width={960} size={108} lineHeight={1.06} color="bubblegum">
+      <Doodle name="bowClassic" fill="ballet" ink="black" left={400} top={85} width={280} height={251} />
+      <Text variant="bubble" left={40} top={390} width={1000} size={138} lineHeight={1.06} color="bubblegum">
         send this to
         <br />
-        someone running
+        someone
         <br />
-        their first half
+        running their
+        <br />
+        first half
       </Text>
-      <Text variant="serif" left={100} top={1035} width={880} size={72} lineHeight={1.12} color="white">
+      <Text variant="serif" left={100} top={1030} width={880} size={80} lineHeight={1.12} color="white">
         Or save it for later
         <br />
         if that’s you.
