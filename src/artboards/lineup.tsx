@@ -34,3 +34,59 @@ export function GoalPost() {
     </Artboard>
   )
 }
+
+const goals = ['start swimming', 'start road biking', 'start lifting', 'keep running', 'do a triathlon', 'treat myself']
+
+export function ToDoPost() {
+  return (
+    <Artboard background={colors.ballet}>
+      <Stars
+        items={[
+          ['hotPink', -80, 45, 240, -12],
+          ['white', 920, 40, 240, 12],
+        ]}
+      />
+      <Text variant="bubble" left={0} top={48} width={1080} size={176} lineHeight={1.06} color="bubblegum" shadow={pinkSticker} nowrap>
+        2027
+        <br />
+        to do list
+      </Text>
+      <ul
+        style={{
+          position: 'absolute',
+          left: 90,
+          top: 462,
+          width: 900,
+          height: 764,
+          boxSizing: 'border-box',
+          margin: 0,
+          padding: '0 56px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          borderRadius: 64,
+          background: colors.white,
+          color: colors.black,
+          listStyle: 'none',
+        }}
+      >
+        {goals.map((goal) => (
+          <li key={goal} className="hand" style={{ display: 'flex', alignItems: 'center', gap: 34, height: 115, fontSize: 88 }}>
+            <span
+              style={{ boxSizing: 'border-box', width: 56, height: 56, border: `6px solid ${colors.hotPink}`, borderRadius: 16 }}
+            />
+            {goal}
+          </li>
+        ))}
+      </ul>
+      <Stars
+        items={[
+          ['bubblegum', -70, 1110, 200, 10],
+          ['hotPink', 890, 1100, 220, -10],
+        ]}
+      />
+      <Doodle name="bowTilted" fill="bubblegum" ink="black" left={772} top={815} width={180} height={186} rotate={24} />
+      <Label left={462} bottom={56} color="black" />
+    </Artboard>
+  )
+}
