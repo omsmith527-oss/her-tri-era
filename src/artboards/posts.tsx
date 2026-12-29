@@ -6,7 +6,6 @@ import { Stars } from '../components/Stars'
 import { Label, photoShadow, stickerShadow, Text } from '../components/Text'
 import { colors, type BrandColor } from '../tokens'
 
-const pinkSticker = stickerShadow({ radius: 9, drop: 12, color: 'hotPink' })
 const blackSticker = stickerShadow({ radius: 9, drop: 12, color: 'black' })
 
 export function LaunchPost() {
@@ -87,7 +86,7 @@ export function RestPost() {
 
 const progress: { sport: string; status: string; background: BrandColor; color: BrandColor }[] = [
   { sport: 'Swim', status: 'Up next', background: 'ballet', color: 'black' },
-  { sport: 'Bike', status: 'Up next', background: 'white', color: 'black' },
+  { sport: 'Bike', status: 'Road bike next', background: 'white', color: 'black' },
   { sport: 'Run', status: 'Half in 2:11', background: 'hotPink', color: 'white' },
   { sport: 'Lift', status: 'Up next', background: 'ballet', color: 'black' },
 ]
@@ -96,21 +95,23 @@ export function TrackerPost() {
   return (
     <Artboard background={colors.black}>
       <Photo src="autumn-road.jpg" alt="Road curving past a rock wall in autumn" top={-45} />
-      <Shade bottom={0.35} />
+      <Shade top={0.2} bottom={0.7} />
       <Stars
         items={[
-          ['bubblegum', 900, 250, 240, 12],
-          ['white', 560, 275, 110, -10],
-          ['hotPink', 710, 330, 90, 8],
+          ['bubblegum', -70, 270, 210, -12],
+          ['white', 950, 60, 170, 10],
+          ['ballet', 900, 320, 130, -8],
         ]}
       />
-      <Text variant="bubble" left={50} top={70} width={980} size={136} lineHeight={1.06} color="bubblegum" shadow={pinkSticker}>
-        the era so far
+      <Text
+        variant="bubble" left={0} top={52} width={1080} size={194} lineHeight={1.04} color="hotPink" nowrap
+        shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })}
+      >
+        the era
+        <br />
+        so far
       </Text>
-      <Doodle name="arrow1" ink="white" weight={4} left={120} top={262} width={42} height={173} />
-      <Doodle name="arrow2" ink="white" weight={4} left={205} top={285} width={46} height={146} />
-      <Doodle name="arrow3" ink="white" weight={4} left={300} top={248} width={42} height={202} />
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 440, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
         {progress.map(({ sport, status, background, color }) => (
           <div
             key={sport}
@@ -118,19 +119,19 @@ export function TrackerPost() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              height: 172,
+              height: 166,
               padding: '0 60px',
               borderRadius: 88,
               background: colors[background],
               color: colors[color],
             }}
           >
-            <div className="bubble" style={{ fontSize: 92, lineHeight: '172px' }}>{sport}</div>
-            <div className="label" style={{ fontSize: 44 }}>{status}</div>
+            <div className="bubble" style={{ fontSize: 104, lineHeight: '166px' }}>{sport}</div>
+            <div className="hand" style={{ fontSize: 84 }}>{status}</div>
           </div>
         ))}
       </div>
-      <Label left={64} bottom={34} color="white" />
+      <Label left={462} bottom={44} color="ballet" />
     </Artboard>
   )
 }
