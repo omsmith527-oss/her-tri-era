@@ -1,5 +1,6 @@
 import { Artboard } from '../components/Artboard'
 import { Doodle } from '../components/Doodle'
+import { Leopard } from '../components/Leopard'
 import { Stars } from '../components/Stars'
 import { Label, stickerShadow, Text } from '../components/Text'
 import { colors } from '../tokens'
@@ -87,6 +88,33 @@ export function ToDoPost() {
       />
       <Doodle name="bowTilted" fill="bubblegum" ink="black" left={772} top={815} width={180} height={186} rotate={24} />
       <Label left={462} bottom={56} color="black" />
+    </Artboard>
+  )
+}
+
+export function CoupleOf5ksPost() {
+  return (
+    <Artboard background={colors.ballet}>
+      <Leopard />
+      <div style={{ position: 'absolute', left: 120, top: 190, width: 840, height: 970, borderRadius: 64, background: colors.white }} />
+      <Doodle name="bowClassic" fill="hotPink" ink="black" left={390} top={54} width={300} height={269} />
+      <Text variant="bubble" left={120} top={330} width={840} size={174} lineHeight={1.04} color="hotPink" nowrap>
+        it’s just
+        <br />
+        a couple
+        <br />
+        of 5ks
+      </Text>
+      <Text variant="hand" left={120} top={905} width={840} size={104} lineHeight={1.1} color="black" nowrap>
+        me about a half
+      </Text>
+      <Stars
+        items={[
+          ['bubblegum', 35, 1010, 210, -12],
+          ['hotPink', 845, 1015, 200, 12],
+        ]}
+      />
+      <Label left={462} bottom={230} color="black" />
     </Artboard>
   )
 }
