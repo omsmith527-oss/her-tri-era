@@ -90,7 +90,8 @@ export function DrawnFuel() {
   return (
     <DrawnTip
       number={3} background="ballet" titleSize={154} title={<>eat. drink<br />electrolytes.</>}
-      note={<>water counts too.<br />hydrate!</>}
+      note={<>make sure you hydrate<br />before, during and after</>}
+      noteSize={96}
       stars={[['white', -60, 540, 250, -12], ['hotPink', 890, 560, 260, 12], ['hotPink', 130, 830, 120, 10], ['white', 820, 860, 120, -8]]}
     >
       <WaterBottle outlined left={310} top={530} width={228} height={440} rotate={-6} />
