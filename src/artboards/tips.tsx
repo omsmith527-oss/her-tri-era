@@ -100,28 +100,89 @@ export function DrawnFuel() {
   )
 }
 
+/** Picture in a white frame, like a sticker. */
+function Scene({ id, left, top, rotate, sky, children }: { id: string; left: number; top: number; rotate: number; sky: BrandColor; children: ReactNode }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 440 440" style={{ position: 'absolute', left, top, width: 460, height: 460, transform: `rotate(${rotate}deg)` }}>
+      <clipPath id={id}><rect x={14} y={14} width={412} height={412} rx={52} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        <rect width={440} height={440} fill={colors[sky]} />
+        {children}
+      </g>
+      <rect x={9} y={9} width={422} height={422} rx={57} fill="none" stroke={colors.white} strokeWidth={16} />
+    </svg>
+  )
+}
+
+function MusicNote({ x, y, scale = 1, rotate = 0 }: { x: number; y: number; scale?: number; rotate?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}>
+      <path fill="none" stroke={colors.black} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" d="M12 34 V-26 L52 -36 V24" />
+      <path fill="none" stroke={colors.black} strokeWidth={14} d="M12 -21 L52 -31" />
+      <ellipse cx={0} cy={36} rx={16} ry={12} fill={colors.black} transform="rotate(-18 0 36)" />
+      <ellipse cx={40} cy={26} rx={16} ry={12} fill={colors.black} transform="rotate(-18 40 26)" />
+    </g>
+  )
+}
+
+function Flower({ x, y, scale = 1, color }: { x: number; y: number; scale?: number; color: BrandColor }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path {...outline} fill="none" d="M0 20 C4 50 -2 74 0 104" />
+      <path {...outline} strokeWidth={7} fill={colors.white} d="M0 82 C22 82 36 68 38 50 C18 50 2 62 0 82 Z" />
+      {[0, 72, 144, 216, 288].map((turn) => (
+        <ellipse key={turn} {...outline} strokeWidth={7} cx={0} cy={-27} rx={18} ry={21} fill={colors[color]} transform={`rotate(${turn})`} />
+      ))}
+      <circle {...outline} strokeWidth={7} r={14} fill={colors.ballet} />
+    </g>
+  )
+}
+
 export function DrawnFun() {
   return (
     <DrawnTip
-      number={4} background="black" titleSize={176} title={<>have fun<br />with it</>}
+      number={4} background="black" titleSize={170} title={<>have fun<br />with it</>}
       note={<>treadmill: music videos.<br />outside: nature.</>}
-      stars={[['hotPink', -80, 150, 240, -12], ['ballet', 910, 140, 230, 12], ['bubblegum', -60, 830, 170, 10], ['hotPink', 960, 810, 180, -10]]}
+      stars={[['hotPink', -80, 150, 240, -12], ['ballet', 910, 140, 230, 12], ['bubblegum', 120, 330, 110, 10], ['hotPink', 850, 370, 110, -10]]}
     >
-      <svg aria-hidden="true" viewBox="0 0 800 420" style={{ position: 'absolute', left: 140, top: 550, width: 800, height: 420 }}>
-        {/* A music video, propped up on the treadmill. */}
-        <rect x={0} y={40} width={380} height={300} rx={44} fill={colors.white} />
-        <rect x={24} y={64} width={332} height={208} rx={26} fill={colors.bubblegum} />
-        <path fill={colors.white} stroke={colors.white} strokeWidth={16} strokeLinejoin="round" d="M160 122 L160 214 L236 168 Z" />
-        <rect x={32} y={298} width={316} height={14} rx={7} fill={colors.ballet} />
-        <rect x={32} y={298} width={150} height={14} rx={7} fill={colors.hotPink} />
-        <circle cx={182} cy={305} r={15} fill={colors.hotPink} />
-        {/* A flower. */}
-        <path fill="none" stroke={colors.white} strokeWidth={14} strokeLinecap="round" d="M610 210 C616 280 606 330 612 400 M611 350 C650 350 676 326 684 292 C646 290 618 312 611 350" />
-        <g transform="translate(610 150)">
-          {[0, 72, 144, 216, 288].map((turn) => <ellipse key={turn} cx={0} cy={-76} rx={52} ry={62} fill={colors.hotPink} transform={`rotate(${turn})`} />)}
-          <circle r={44} fill={colors.ballet} />
+      {/* A treadmill facing a TV with a music video on. */}
+      <Scene id="treadmill" left={62} top={532} rotate={-4} sky="ballet">
+        <path {...outline} fill={colors.bubblegum} d="M-10 352 H450 V450 H-10 Z" />
+        <rect {...outline} x={46} y={46} width={262} height={168} rx={26} fill={colors.white} />
+        <rect x={66} y={66} width={222} height={128} rx={14} fill={colors.hotPink} />
+        <path fill={colors.bubblegum} d="M106 66 H140 L190 194 H104 Z M248 66 H214 L164 194 H250 Z" opacity={0.65} />
+        <path {...outline} strokeWidth={8} fill={colors.white} d="M156 98 V162 L212 130 Z" />
+        <MusicNote x={344} y={92} rotate={8} />
+        <MusicNote x={66} y={266} scale={0.8} rotate={-10} />
+        <path {...outline} fill={colors.black} d="M78 384 h30 v14 h-30 Z M322 384 h30 v14 h-30 Z" />
+        <path fill="none" stroke={colors.black} strokeWidth={42} strokeLinecap="round" d="M330 350 L362 222" />
+        <path fill="none" stroke={colors.white} strokeWidth={24} strokeLinecap="round" d="M330 350 L362 222" />
+        <path fill="none" stroke={colors.black} strokeWidth={32} strokeLinecap="round" d="M346 262 H254" />
+        <path fill="none" stroke={colors.hotPink} strokeWidth={14} strokeLinecap="round" d="M346 262 H254" />
+        <rect {...outline} x={-46} y={-20} width={92} height={40} rx={16} fill={colors.hotPink} transform="translate(362 208) rotate(-62)" />
+        <rect {...outline} x={42} y={340} width={346} height={48} rx={24} fill={colors.hotPink} />
+        <rect {...outline} x={62} y={328} width={262} height={20} rx={10} fill={colors.white} />
+        <path fill={colors.white} transform="translate(214 370) scale(.26)" d={drawingHeart} />
+      </Scene>
+      {/* A path by the water in the sun. */}
+      <Scene id="outside" left={558} top={540} rotate={4} sky="bubblegum">
+        <g transform="translate(318 112)">
+          {Array.from({ length: 10 }, (_, i) => (
+            <path key={i} {...outline} d="M0 -68 V-86" transform={`rotate(${i * 36})`} />
+          ))}
+          <circle {...outline} r={50} fill={colors.white} />
+          <circle cx={-15} cy={-8} r={5.500} fill={colors.black} />
+          <circle cx={15} cy={-8} r={5.500} fill={colors.black} />
+          <path fill="none" stroke={colors.black} strokeWidth={7} strokeLinecap="round" d="M-20 10 Q0 30 20 10" />
         </g>
-      </svg>
+        <path {...outline} fill={colors.white} d="M52 122 C30 122 26 92 50 90 C52 62 92 58 100 80 C120 68 144 82 138 102 C156 108 150 122 138 122 Z" />
+        <path {...outline} fill={colors.hotPink} d="M-10 262 C60 176 130 172 214 250 C280 200 360 196 450 258 V450 H-10 Z" />
+        <path {...outline} fill={colors.ballet} d="M-10 296 C90 246 190 268 260 284 C330 298 390 284 450 270 V450 H-10 Z" />
+        <path {...outline} fill={colors.white} d="M244 281 C300 312 150 330 158 366 C162 396 130 420 108 450 H300 C312 410 226 392 238 360 C250 332 340 318 268 285 Z" />
+        <path fill="none" stroke={colors.bubblegum} strokeWidth={9} strokeLinecap="round" strokeDasharray="20 22" d="M266 306 C262 324 196 336 198 366 C200 394 206 410 206 440" />
+        <Flower x={74} y={312} scale={0.95} color="hotPink" />
+        <Flower x={358} y={326} scale={0.85} color="bubblegum" />
+      </Scene>
     </DrawnTip>
   )
 }
