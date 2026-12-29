@@ -13,26 +13,28 @@ export function LaunchPost() {
   return (
     <Artboard background={colors.black}>
       <Photo src="lake-runner.jpg" alt="Runner in a pink headband looking out over a lake, face turned away" top={-45} />
-      <Text variant="bubble" left={0} top={140} width={1080} size={280} lineHeight={1.2} color="bubblegum" shadow={pinkSticker} nowrap wordSpacing={26}>
+      <Text variant="bubble" left={0} top={140} width={1080} size={280} lineHeight={1.2} color="bubblegum" shadow={stickerShadow({ radius: 13, drop: 16, color: 'hotPink' })} nowrap wordSpacing={26}>
         tri era
       </Text>
       {/* The runner again, cut out, so the title sits behind the head. */}
       <Photo src="lake-runner-cutout.png" alt="" top={-45} height={680} />
+      <Shade bottom={0.85} />
       <Stars
         items={[
           ['hotPink', 880, 520, 250, 12],
           ['white', 790, 700, 120, -10],
           ['bubblegum', 960, 800, 170, 8],
           ['ballet', -70, 560, 210, -12],
-          ['hotPink', -40, 790, 120, 14],
+          ['hotPink', -52, 745, 110, 14],
         ]}
       />
-      <Doodle name="bowTilted" fill="bubblegum" ink="hotPink" weight={1.1} left={60} top={1090} width={190} height={197} />
-      <Text variant="hand" right={56} bottom={90} width={900} align="right" size={88} lineHeight={1.16} color="white" shadow={photoShadow(0.8)}>
+      <Doodle name="bowTilted" fill="bubblegum" ink="hotPink" weight={1.1} left={50} top={850} width={180} height={186} />
+      <Text variant="hand" left={40} top={1040} width={1000} size={94} lineHeight={1.16} color="white" shadow={photoShadow(0.8)} nowrap>
         half marathon: done.
         <br />
-        swim + bike: help.
+        swim + road bike: help.
       </Text>
+      <Label left={462} bottom={44} color="ballet" />
     </Artboard>
   )
 }
