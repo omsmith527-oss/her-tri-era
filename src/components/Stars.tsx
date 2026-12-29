@@ -1,7 +1,7 @@
 import { colors, type BrandColor } from '../tokens'
 
 /** Hand-cut star outlines, each slightly different. */
-const shapes = [
+export const starShapes = [
   '48.3,6.1 62.1,34.6 90.1,39.7 71.4,57.4 76.6,86.2 48.6,72.6 21.6,87.4 31.4,57.7 4.1,36.1 37.3,34.4',
   '48.4,9.8 61.2,36.1 91.6,35.6 70.4,60.0 74.1,87.9 49.9,71.9 26.7,87.3 29.0,59.8 5.0,35.1 39.1,35.6',
   '50.8,4.5 63.9,34.4 97.1,38.4 70.0,57.1 75.1,91.5 48.9,71.3 24.6,87.3 29.9,58.4 8.1,41.5 36.3,34.3',
@@ -27,7 +27,7 @@ export function Stars({ items }: { items: StarSpec[] }) {
         stroke={colors[color]}
         strokeWidth={5}
         strokeLinejoin="round"
-        points={shapes[i % shapes.length]}
+        points={starShapes[i % starShapes.length]}
       />
     </svg>
   ))

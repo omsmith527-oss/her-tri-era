@@ -6,6 +6,7 @@ function Gallery() {
   return (
     <main className="gallery">
       <h1 className="bubble">her tri era</h1>
+      <p><a href="maker.html">Make a new post</a></p>
       <ul>
         {artboards.map(({ id, title, width, height, Component }) => {
           const scale = THUMB_WIDTH / width

@@ -55,10 +55,17 @@ body {
   font-family: 'DM Sans', sans-serif;
 }
 .gallery h1 {
-  margin: 0 0 40px;
   color: #e0107a;
   font-size: clamp(48px, 8vw, 96px);
   line-height: 1.1;
+}
+.gallery p {
+  margin: 12px 0 40px;
+  font-size: 20px;
+}
+.gallery p a {
+  display: inline;
+  text-decoration: underline;
 }
 .gallery ul {
   display: grid;

@@ -14,9 +14,9 @@ import xoxo from '../doodles/xoxo.json'
 import { colors, type BrandColor } from '../tokens'
 import type { Place } from './place'
 
-type Drawing = { viewBox: string; ink: string; fill?: string }
+export type Drawing = { viewBox: string; ink: string; fill?: string }
 
-const drawings = {
+export const drawings = {
   arrow1, arrow2, arrow3, asterisk, bowClassic, bowLoose, bowTilted,
   heart, smile, squiggle, star, sun, xoxo,
 } satisfies Record<string, Drawing>
