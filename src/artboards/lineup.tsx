@@ -1,9 +1,10 @@
 import { Artboard } from '../components/Artboard'
 import { Doodle } from '../components/Doodle'
 import { Leopard } from '../components/Leopard'
+import { Photo, Shade } from '../components/Photo'
 import { Stars } from '../components/Stars'
 import { Label, stickerShadow, Text } from '../components/Text'
-import { colors } from '../tokens'
+import { colors, type BrandColor } from '../tokens'
 
 const pinkSticker = stickerShadow({ radius: 12, drop: 14, color: 'hotPink' })
 
@@ -162,6 +163,47 @@ export function DistancesPost() {
           </div>
         ))}
         <div className="label" style={{ marginTop: 12, fontSize: 30, fontWeight: 500 }}>All in miles. Sprint distances can vary by race.</div>
+      </div>
+      <Label left={462} bottom={44} color="white" />
+    </Artboard>
+  )
+}
+
+const firstHalf: { number: string; label: string; background: BrandColor; color: BrandColor; labelColor: BrandColor }[] = [
+  { number: '13.1', label: 'miles', background: 'white', color: 'hotPink', labelColor: 'black' },
+  { number: '2:11', label: 'start to finish', background: 'hotPink', color: 'white', labelColor: 'white' },
+  { number: '10:00', label: 'a mile', background: 'white', color: 'hotPink', labelColor: 'black' },
+]
+
+export function FirstHalfPost() {
+  return (
+    <Artboard background={colors.black}>
+      <Photo src="hydrangeas.jpg" alt="Pink hydrangeas in bloom" left={-160} top={-430} width={1400} height={1867} />
+      <Shade top={0.45} bottom={0.8} />
+      <Stars
+        items={[
+          ['ballet', 60, 285, 180, -12],
+          ['white', 840, 290, 180, 12],
+        ]}
+      />
+      <Text variant="bubble" left={0} top={48} width={1080} size={214} lineHeight={1.04} color="hotPink" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        my first
+        <br />
+        half
+      </Text>
+      <div style={{ position: 'absolute', left: 50, right: 50, top: 520, display: 'flex', flexDirection: 'column', gap: 22 }}>
+        {firstHalf.map(({ number, label, background, color, labelColor }) => (
+          <div
+            key={number}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 214, padding: '0 56px',
+              borderRadius: 107, background: colors[background],
+            }}
+          >
+            <div className="bubble" style={{ position: 'relative', top: 11, fontSize: 146, lineHeight: '214px', color: colors[color] }}>{number}</div>
+            <div className="hand" style={{ fontSize: 74, color: colors[labelColor] }}>{label}</div>
+          </div>
+        ))}
       </div>
       <Label left={462} bottom={44} color="white" />
     </Artboard>
