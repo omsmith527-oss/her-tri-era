@@ -118,3 +118,52 @@ export function CoupleOf5ksPost() {
     </Artboard>
   )
 }
+
+const distances = [
+  ['sprint', '0.5', '12.4', '3.1'],
+  ['olympic', '0.9', '24.8', '6.2'],
+  ['half', '1.2', '56', '13.1'],
+  ['full', '2.4', '112', '26.2'],
+]
+const distanceColumns = { display: 'grid', gridTemplateColumns: '326px repeat(3, 1fr)', alignItems: 'center', padding: '0 14px 0 36px' }
+
+export function DistancesPost() {
+  return (
+    <Artboard background={colors.hotPink}>
+      <Stars
+        items={[
+          ['ballet', -70, 20, 170, -12],
+          ['white', 965, 20, 170, 12],
+          ['bubblegum', -50, 1195, 190, 10],
+          ['ballet', 930, 1190, 200, -10],
+        ]}
+      />
+      <Text variant="bubble" left={0} top={62} width={1080} size={154} lineHeight={1.06} color="bubblegum" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        how long is
+        <br />
+        a triathlon?
+      </Text>
+      <div
+        style={{
+          position: 'absolute', left: 50, top: 448, width: 980, height: 790, boxSizing: 'border-box', padding: '22px 24px 0',
+          borderRadius: 64, background: colors.white, color: colors.black, textAlign: 'center',
+        }}
+      >
+        <div className="hand" style={{ ...distanceColumns, height: 104, fontSize: 78 }}>
+          <span />
+          <span>swim</span>
+          <span>bike</span>
+          <span>run</span>
+        </div>
+        {distances.map(([name, ...miles], i) => (
+          <div key={name} style={{ ...distanceColumns, height: 134, marginBottom: 10, borderRadius: 48, background: i % 2 ? colors.blush : colors.ballet }}>
+            <span className="bubble" style={{ fontSize: 80, lineHeight: '134px', textAlign: 'left', color: colors.hotPink }}>{name}</span>
+            {miles.map((mile) => <span key={mile} className="label" style={{ fontSize: 62 }}>{mile}</span>)}
+          </div>
+        ))}
+        <div className="label" style={{ marginTop: 12, fontSize: 30, fontWeight: 500 }}>All in miles. Sprint distances can vary by race.</div>
+      </div>
+      <Label left={462} bottom={44} color="white" />
+    </Artboard>
+  )
+}
