@@ -1,0 +1,40 @@
+import type { ComponentType } from 'react'
+import { Avatar } from './Avatar'
+import { BrandSheet } from './BrandSheet'
+import {
+  CarouselCover, CarouselEnd, TipFuel, TipFun, TipOverthink, TipPace, TipTreat,
+} from './carousel'
+import {
+  FirstYearPost, LaunchPost, QuotePost, RestPost, SwimmingEraPost, TrackerPost,
+} from './posts'
+
+export type ArtboardEntry = {
+  id: string
+  title: string
+  width: number
+  height: number
+  Component: ComponentType
+}
+
+const post = (id: string, title: string, Component: ComponentType): ArtboardEntry => ({
+  id, title, width: 1080, height: 1350, Component,
+})
+
+/** Every artboard, in gallery order. `id` is the URL parameter and the export filename. */
+export const artboards: ArtboardEntry[] = [
+  { id: 'brand-sheet', title: 'Brand sheet', width: 1440, height: 1590, Component: BrandSheet },
+  { id: 'profile-picture', title: 'Profile picture', width: 1080, height: 1080, Component: Avatar },
+  post('first-post', 'First post', LaunchPost),
+  post('day-4-text', 'Text post, day 4', QuotePost),
+  post('recovery', 'Recovery post', RestPost),
+  post('progress-tracker', 'Progress tracker', TrackerPost),
+  post('day-13-hand-drawn', 'Hand-drawn post, day 13', SwimmingEraPost),
+  post('day-28-hand-drawn', 'Hand-drawn post, day 28', FirstYearPost),
+  post('0-to-211-1', '0 to 2:11, cover', CarouselCover),
+  post('0-to-211-2', '0 to 2:11, slide 2', TipPace),
+  post('0-to-211-3', '0 to 2:11, slide 3', TipOverthink),
+  post('0-to-211-4', '0 to 2:11, slide 4', TipFuel),
+  post('0-to-211-5', '0 to 2:11, slide 5', TipFun),
+  post('0-to-211-6', '0 to 2:11, slide 6', TipTreat),
+  post('0-to-211-7', '0 to 2:11, slide 7', CarouselEnd),
+]

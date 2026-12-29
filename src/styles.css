@@ -1,0 +1,93 @@
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+/* Fallbacks for characters the two custom fonts don't have. */
+@import '@fontsource/bagel-fat-one/latin-400.css';
+@import '@fontsource/caveat/latin-700.css';
+
+@font-face {
+  font-family: 'Her Tri Era Bubble';
+  src: url('./fonts/her-tri-era-bubble.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Her Tri Era Hand';
+  src: url('./fonts/her-tri-era-hand.woff2') format('woff2');
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+}
+
+/* Type styles */
+.bubble {
+  margin: 0;
+  font-family: 'Her Tri Era Bubble', 'Bagel Fat One', sans-serif;
+  font-weight: 400;
+}
+.hand {
+  margin: 0;
+  font-family: 'Her Tri Era Hand', 'Caveat', cursive;
+  font-weight: 400;
+  -webkit-text-stroke: 0.018em currentColor;
+}
+.serif {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+}
+
+/* Gallery */
+.gallery {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(24px, 5vw, 80px);
+  background: #fff1f7;
+  color: #161214;
+  font-family: 'DM Sans', sans-serif;
+}
+.gallery h1 {
+  margin: 0 0 40px;
+  color: #e0107a;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.1;
+}
+.gallery ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 270px;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gallery a:hover,
+.gallery a:focus-visible {
+  color: #e0107a;
+}
+.gallery a:focus-visible {
+  outline: 3px solid #e0107a;
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+.thumb {
+  overflow: hidden;
+  border-radius: 24px;
+}
