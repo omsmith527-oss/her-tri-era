@@ -209,3 +209,38 @@ export function FirstHalfPost() {
     </Artboard>
   )
 }
+
+const triWords = [
+  ['brick', 'two workouts in a row, like bike then run'],
+  ['t1', 'changing from the swim to the bike'],
+  ['t2', 'changing from the bike to the run'],
+  ['open water', 'swimming in a lake or ocean, not a pool'],
+  ['tri suit', 'one outfit for all three'],
+]
+
+export function TriWordsPost() {
+  return (
+    <Artboard background={colors.ballet}>
+      <Stars
+        items={[
+          ['white', 60, 235, 180, -12],
+          ['bubblegum', 840, 230, 180, 12],
+        ]}
+      />
+      <Text variant="bubble" left={0} top={40} width={1080} size={184} lineHeight={1.04} color="hotPink" shadow={stickerShadow({ radius: 13, drop: 16, color: 'black' })} nowrap>
+        triathlon
+        <br />
+        words
+      </Text>
+      <dl style={{ position: 'absolute', left: 50, right: 50, top: 446, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {triWords.map(([word, meaning]) => (
+          <div key={word} style={{ height: 148, boxSizing: 'border-box', padding: '15px 44px 0', borderRadius: 48, background: colors.white }}>
+            <dt className="bubble" style={{ fontSize: 72, lineHeight: '70px', color: colors.hotPink }}>{word}</dt>
+            <dd className="label" style={{ margin: 0, fontSize: 42, lineHeight: '52px', fontWeight: 500, color: colors.black }}>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      <Label left={462} bottom={44} color="black" />
+    </Artboard>
+  )
+}
