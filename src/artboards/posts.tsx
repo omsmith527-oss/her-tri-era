@@ -6,8 +6,6 @@ import { Stars } from '../components/Stars'
 import { Label, photoShadow, stickerShadow, Text } from '../components/Text'
 import { colors, type BrandColor } from '../tokens'
 
-const blackSticker = stickerShadow({ radius: 9, drop: 12, color: 'black' })
-
 export function LaunchPost() {
   return (
     <Artboard background={colors.black}>
@@ -67,19 +65,25 @@ export function RestPost() {
   return (
     <Artboard background="#B9C6DA">
       <Photo src="christmas-boat.jpg" alt="Still water at dusk with a small boat carrying a Christmas tree" top={-60} />
-      <Text variant="bubble" left={50} top={270} width={980} size={215} lineHeight={1.06} color="hotPink" shadow={blackSticker}>
-        rest day
-      </Text>
+      <Shade bottom={0.25} />
       <Stars
         items={[
-          ['ballet', -60, 60, 230, -12],
-          ['hotPink', 890, 30, 250, 12],
-          ['white', 940, 640, 190, -8],
-          ['bubblegum', -50, 640, 170, 10],
+          ['ballet', -60, 90, 240, -12],
+          ['white', 880, 70, 250, 12],
+          ['hotPink', 910, 480, 230, -8],
+          ['bubblegum', -50, 520, 200, 10],
         ]}
       />
-      <Doodle name="xoxo" ink="black" weight={3} left={420} top={640} width={240} height={114} rotate={-3} />
-      <Label left={64} bottom={56} color="white" />
+      <Text
+        variant="bubble" left={0} top={50} width={1080} size={290} lineHeight={1} color="hotPink" nowrap
+        shadow={stickerShadow({ radius: 18, drop: 20, color: 'black' })}
+      >
+        rest
+        <br />
+        day
+      </Text>
+      <Doodle name="xoxo" ink="white" weight={5} left={390} top={690} width={300} height={143} rotate={-3} />
+      <Label left={462} bottom={44} color="white" />
     </Artboard>
   )
 }
